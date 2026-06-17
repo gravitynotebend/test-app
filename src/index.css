@@ -1,0 +1,526 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Иконки выравниваем по центру строки – убирает «икона выше текста» */
+svg {
+  vertical-align: middle;
+}
+
+/* Кнопки: иконка и текст по центру, с аккуратным отступом */
+.ant-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ant-btn .ant-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Скроллбар */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 160, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 130, 160, 0.55);
+}
+
+/* Шапка */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Навигация-вкладки в шапке */
+.nav-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 11px;
+  border: none;
+  outline: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-tab .nav-label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Иконка-плитка в карточках */
+.tile-icon {
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* Карточки: спокойные статичные поверхности, hairline-границы */
+.surface-card {
+  transition: border-color 0.2s ease;
+}
+
+/* Метрика: подпись и значение с нормальными отступами */
+.metric-card .metric-value {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+.metric-card .metric-label {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.metric-card .metric-foot {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* Строка «ключ – значение» */
+.field-row {
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+.field-row:hover {
+  background: rgba(120, 130, 160, 0.08);
+}
+
+/* Компактная строка метрик (рабочие страницы): спокойная, монохромная */
+.summary-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: 10px;
+  padding: 6px 4px;
+}
+.summary-item {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 2px 16px;
+}
+.summary-item + .summary-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 16px;
+  background: var(--summary-divider, rgba(16, 24, 40, 0.08));
+}
+.summary-value {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.summary-label {
+  font-size: 12.5px;
+  line-height: 1.1;
+}
+
+/* Редактор писем (TipTap) */
+.rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px;
+}
+.rte-btn {
+  color: rgba(60, 70, 90, 0.75);
+}
+.rte-btn-active {
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+}
+.rte-divider {
+  width: 1px;
+  align-self: stretch;
+  margin: 4px 6px;
+  background: rgba(16, 24, 40, 0.1);
+}
+.rte-content {
+  max-height: 360px;
+  overflow: auto;
+}
+.rte-content .ProseMirror {
+  padding: 14px 16px;
+  outline: none;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #1f2733;
+}
+.rte-content .ProseMirror p {
+  margin: 0 0 0.6em;
+}
+.rte-content .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+.rte-content .ProseMirror h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0.4em 0 0.4em;
+}
+.rte-content .ProseMirror h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0.4em 0 0.3em;
+}
+.rte-content .ProseMirror ul,
+.rte-content .ProseMirror ol {
+  margin: 0 0 0.6em;
+  padding-left: 1.3em;
+}
+.rte-content .ProseMirror li {
+  margin: 0.15em 0;
+}
+.rte-content .ProseMirror blockquote {
+  margin: 0 0 0.6em;
+  padding-left: 12px;
+  border-left: 3px solid rgba(16, 24, 40, 0.15);
+  color: rgba(60, 70, 90, 0.85);
+}
+.rte-content .ProseMirror a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+.rte-content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: rgba(60, 70, 90, 0.4);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Таймлайн шагов письма – компактный, короткие соединительные линии */
+.flow-steps {
+  max-width: 430px;
+  margin: 2px auto 18px;
+}
+
+/* Подсказка-статус под таймлайном – спокойная, светлая, низкая нагрузка */
+.flow-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: rgba(60, 70, 90, 0.72);
+  background: rgba(16, 24, 40, 0.025);
+  border: 1px solid rgba(16, 24, 40, 0.06);
+}
+.flow-hint > span {
+  flex: 1;
+}
+.flow-hint-success {
+  color: #2f7d57;
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(16, 185, 129, 0.18);
+}
+
+/* Этапы обработки ИИ – строка статусов */
+.ai-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 2px;
+  font-size: 13px;
+  transition: opacity 0.3s ease;
+}
+
+/* Заглушка области черновика до генерации */
+.draft-placeholder {
+  border: 1px dashed rgba(16, 24, 40, 0.18);
+  border-radius: 12px;
+  padding: 18px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(60, 70, 90, 0.6);
+  background: rgba(16, 24, 40, 0.015);
+}
+
+/* Заголовок страницы: иконка раздела + текст */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-head-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+@media (max-width: 575px) {
+  .summary-bar {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .summary-item {
+    padding: 6px 12px;
+  }
+}
+
+/* Читаемый secondary текст в таблицах */
+.compact-table .ant-table-tbody > tr > td .ant-typography.ant-typography-secondary {
+  color: rgba(80, 90, 110, 0.75);
+}
+
+/* Компактные профессиональные таблицы (VAL-стиль) */
+.compact-table .ant-table-thead > tr > th,
+.compact-table .ant-table-tbody > tr > td {
+  transition: background 0.15s ease !important;
+}
+.compact-table .ant-table-thead > tr > th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: transparent;
+}
+.compact-table .ant-table-tbody > tr > td {
+  font-size: 13px;
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+.compact-table .ant-table-tbody > tr:hover > td {
+  background: rgba(120, 130, 160, 0.05);
+}
+
+/* Тёмная тема: читаемый secondary */
+.compact-table-dark .ant-table-tbody > tr > td .ant-typography.ant-typography-secondary {
+  color: rgba(170, 180, 200, 0.75);
+}
+
+/* Тёмная тема: таблица */
+.compact-table-dark .ant-table-thead > tr > th,
+.compact-table-dark .ant-table-tbody > tr > td {
+  transition: background 0.15s ease !important;
+}
+.compact-table-dark .ant-table-thead > tr > th {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+}
+.compact-table-dark .ant-table-tbody > tr > td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+.compact-table-dark .ant-table-tbody > tr:hover > td {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Прогресс-бар внутри ячейки (компактный) */
+.cell-progress .ant-progress-bg {
+  height: 5px !important;
+  border-radius: 999px;
+}
+.cell-progress .ant-progress-inner {
+  background-color: rgba(120, 130, 160, 0.1);
+}
+
+/* Сайдбар навигации */
+.sidebar-nav button {
+  position: relative;
+  width: 100%;
+}
+.sidebar-nav button:focus {
+  outline: none;
+}
+.ant-layout-sider {
+  transition: none !important;
+}
+.ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Мгновенная смена темы – убрать transition у карточек */
+.ant-card,
+.ant-card-bordered {
+  transition: none !important;
+}
+
+/* Smooth drawer transitions */
+.ant-drawer-content {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Better focus ring for accessibility */
+.ant-btn:focus-visible,
+.nav-tab:focus-visible {
+  outline: 2px solid var(--ant-color-primary, #2E5AAC);
+  outline-offset: 2px;
+}
+
+/* Table row selected state */
+.compact-table .ant-table-tbody > tr.ant-table-row-selected > td {
+  background: rgba(46, 90, 172, 0.06);
+}
+
+/* Document viewer toolbar */
+.doc-viewer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+/* Modal smooth transitions */
+.ant-modal {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease !important;
+}
+
+/* Document preview – Word (docx-preview): как в оригинале, без декоративной тени */
+.docx-host {
+  display: flex;
+  justify-content: center;
+}
+.docx-host .docx-wrapper {
+  background: transparent !important;
+  padding: 0 !important;
+}
+.docx-host .docx-wrapper > section.docx {
+  box-shadow: none !important;
+  border: 1px solid #e6e6e6;
+  margin-bottom: 16px !important;
+  background: #fff;
+}
+
+/* Document preview – Excel: стили берутся из самой книги (заливки, рамки, шрифты) */
+.xlsx-host {
+  display: inline-block;
+}
+.xlsx-host table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  background: #fff;
+  color: #1a1a1a;
+}
+.xlsx-host td {
+  padding: 2px 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+  vertical-align: bottom;
+}
+/* Картинки внутри книги — поверх сетки, с сохранением пропорций */
+.xlsx-image {
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Document preview – страницы PDF (постранично и лентой) */
+.doc-page {
+  background: #fff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+}
+
+/* Ассистент: лента сообщений */
+.chat-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Ассистент: кликабельные ссылки на документы и подсказки */
+.doc-chip {
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.doc-chip:hover {
+  border-color: var(--ant-color-primary, #2e5aac);
+  background: rgba(46, 90, 172, 0.05);
+}
+.doc-chip:active {
+  transform: translateY(1px);
+}
+
+/* Ассистент: карточки выбора вариантов и истории */
+.opt-card {
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.opt-card:hover {
+  border-color: var(--ant-color-primary, #2e5aac);
+  background: rgba(46, 90, 172, 0.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+/* Ассистент: индикатор набора (три точки) */
+.typing-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.typing-dots > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ant-color-primary, #2e5aac);
+  opacity: 0.4;
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dots > span:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.typing-dots > span:nth-child(3) {
+  animation-delay: 0.32s;
+}
+@keyframes typing-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
