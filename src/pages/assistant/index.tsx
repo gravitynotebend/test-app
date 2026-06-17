@@ -545,8 +545,12 @@ type AvatarState = "idle" | "thinking" | "search";
 /**
  * Кастомный живой аватар ассистента.
  * Спокойный (idle) — приятная улыбка, которая моргает и мягко «дышит» ртом.
- * При поиске трансформируется в лупу, при размышлении — во вращающийся лоадер.
- * Переходы между состояниями плавные и непрерывные.
+ * При поиске перетекает в лупу, при размышлении — во вращающийся лоадер.
+ *
+ * Непрерывная анимация внутри каждого состояния сделана на CSS (см. index.css):
+ * Framer Motion в этой связке не прокручивает transform у вложенных SVG-групп,
+ * поэтому лоадер «застывал». Переходы между состояниями — мягкий кросс-фейд
+ * через Framer Motion, чтобы улыбка плавно и непрерывно превращалась в лоадер/лупу.
  */
 function AiAvatar({ state = "idle", size = 46, color }: { state?: AvatarState; size?: number; color: string }) {
   return (
@@ -554,85 +558,61 @@ function AiAvatar({ state = "idle", size = 46, color }: { state?: AvatarState; s
       aria-hidden
       animate={{ scale: [1, 1.06, 1] }}
       transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-      style={{ width: size, height: size, flex: "none", display: "grid", placeItems: "center" }}
+      style={{ position: "relative", width: size, height: size, flex: "none" }}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {state === "search" ? (
-          <FaceSearch key="search" size={size} color={color} />
-        ) : state === "thinking" ? (
-          <FaceThinking key="thinking" size={size} color={color} />
-        ) : (
-          <FaceIdle key="idle" size={size} color={color} />
-        )}
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={state}
+          initial={{ opacity: 0, scale: 0.55 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.55 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center" }}
+        >
+          {state === "thinking" ? (
+            <FaceThinking size={size} color={color} />
+          ) : state === "search" ? (
+            <FaceSearch size={size} color={color} />
+          ) : (
+            <FaceIdle size={size} color={color} />
+          )}
+        </motion.div>
       </AnimatePresence>
     </motion.div>
   );
 }
 
-const faceEnter = {
-  initial: { scale: 0.4, opacity: 0, rotate: -22 },
-  animate: { scale: 1, opacity: 1, rotate: 0 },
-  exit: { scale: 0.4, opacity: 0, rotate: 22 },
-  transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] },
-};
-
 function FaceIdle({ size, color }: { size: number; color: string }) {
   return (
-    <motion.svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...faceEnter}>
-      <motion.g
-        animate={{ scaleY: [1, 1, 0.1, 1, 1] }}
-        transition={{ duration: 4.6, times: [0, 0.82, 0.87, 0.92, 1], repeat: Infinity, repeatDelay: 0.4, ease: "easeInOut" }}
-        style={{ transformOrigin: "12px 9.6px", transformBox: "view-box" }}
-      >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <g className="ai-face-eyes">
         <circle cx="8.4" cy="9.6" r="1.55" fill={color} />
         <circle cx="15.6" cy="9.6" r="1.55" fill={color} />
-      </motion.g>
-      <motion.g
-        animate={{ scaleY: [1, 1.3, 0.92, 1] }}
-        transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformOrigin: "12px 14.4px", transformBox: "view-box" }}
-      >
+      </g>
+      <g className="ai-face-mouth">
         <path d="M7.4 13.8 Q12 18.4 16.6 13.8" stroke={color} strokeWidth="2" strokeLinecap="round" fill="none" />
-      </motion.g>
-    </motion.svg>
+      </g>
+    </svg>
   );
 }
 
 function FaceThinking({ size, color }: { size: number; color: string }) {
   return (
-    <motion.svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      initial={{ scale: 0.4, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      exit={{ scale: 0.4, opacity: 0 }}
-      transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <svg className="ai-face-spin" width={size} height={size} viewBox="0 0 24 24" fill="none">
       <circle cx="12" cy="12" r="8.2" stroke={color} strokeWidth="2.2" fill="none" opacity="0.18" />
-      <motion.g
-        animate={{ rotate: 360 }}
-        transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-        style={{ transformOrigin: "12px 12px", transformBox: "view-box" }}
-      >
-        <path d="M12 3.8 A8.2 8.2 0 0 1 20.2 12" stroke={color} strokeWidth="2.2" strokeLinecap="round" fill="none" />
-      </motion.g>
-    </motion.svg>
+      <path d="M12 3.8 A8.2 8.2 0 0 1 20.2 12" stroke={color} strokeWidth="2.2" strokeLinecap="round" fill="none" />
+    </svg>
   );
 }
 
 function FaceSearch({ size, color }: { size: number; color: string }) {
   return (
-    <motion.svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...faceEnter}>
-      <motion.g
-        animate={{ x: [0, 2.8, 0, -2.8, 0], y: [0, -2.2, 0, 2.2, 0] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-      >
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+      <g className="ai-face-loupe">
         <circle cx="10.2" cy="10.2" r="5.5" stroke={color} strokeWidth="2.1" fill="none" />
         <line x1="14.3" y1="14.3" x2="19" y2="19" stroke={color} strokeWidth="2.2" strokeLinecap="round" />
-      </motion.g>
-    </motion.svg>
+      </g>
+    </svg>
   );
 }
 
