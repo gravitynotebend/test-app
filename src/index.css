@@ -524,3 +524,79 @@ svg {
     opacity: 0.9;
   }
 }
+
+/* Ассистент: живой аватар (улыбка → лоадер → лупа).
+   Непрерывные циклы вынесены в CSS: Framer Motion не анимирует transform
+   у вложенных SVG-групп, из-за чего лоадер «застывал». */
+.ai-face-spin {
+  transform-origin: 50% 50%;
+  animation: ai-spin 0.9s linear infinite;
+  will-change: transform;
+}
+@keyframes ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-face-eyes {
+  transform-box: view-box;
+  transform-origin: 12px 9.6px;
+  animation: ai-eyes-blink 4.8s ease-in-out infinite;
+}
+@keyframes ai-eyes-blink {
+  0%, 84%, 100% {
+    transform: scaleY(1);
+  }
+  88% {
+    transform: scaleY(0.12);
+  }
+  92% {
+    transform: scaleY(1);
+  }
+}
+
+.ai-face-mouth {
+  transform-box: view-box;
+  transform-origin: 12px 14.4px;
+  animation: ai-mouth-breathe 3.6s ease-in-out infinite;
+}
+@keyframes ai-mouth-breathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  35% {
+    transform: scaleY(1.25);
+  }
+  70% {
+    transform: scaleY(0.92);
+  }
+}
+
+.ai-face-loupe {
+  transform-box: view-box;
+  animation: ai-loupe-scan 2.2s ease-in-out infinite;
+}
+@keyframes ai-loupe-scan {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(2.6px, -2px);
+  }
+  50% {
+    transform: translate(0, 0);
+  }
+  75% {
+    transform: translate(-2.6px, 2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-face-spin,
+  .ai-face-eyes,
+  .ai-face-mouth,
+  .ai-face-loupe {
+    animation: none;
+  }
+}
